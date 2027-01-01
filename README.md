@@ -1,5 +1,5 @@
 # Automatic_media-reported_hate_crime_parser
-A daily updating hate crime (as reported by the media) dataset using newsarticle3k (gets news article text) and GROQ API's openai chatbot to analyze the details within the articles.
+A hate crime (as reported by the media) dataset containing anonymized crime summary and source links. This ues newsarticle3k (parses news article text) and NVIDIA API's chatbot to analyze the details within the articles.
 
 # Set-Up
 
@@ -18,9 +18,9 @@ For SQL Query:
 6. Choose/create your project and now the project should be able to run
 
 GROQ API Setup:
-1. Log into GROQ
+1. Log into NVIDIA API
 2. Create a project key for this project
-3. Load your project key into your environment using: ``` $env:GROQ_API_KEY="API_KEY" ```
+3. Load your project key into your environment using: ``` $env:NVIDIA_API_KEY="API_KEY" ```
 
 # About each file:
 
