@@ -1,14 +1,18 @@
 from newspaper import article, Config
 import pandas as pd
+import os
 
 def text_parser(gdelt_data):
     df = pd.read_json(gdelt_data, lines=True) #reading lines of subsectioned gdelt data 
 
     total = {}
 
+    missing_articles = []
+
     for s in range(len(df)):
 
         url = df.at[s, "Article_URL"]
+
         config = Config() #making the website think the library is a normal user
         config.browser_user_agent = (
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -23,19 +27,30 @@ def text_parser(gdelt_data):
 
         except Exception as e:
             print(f"Error occurred while accessing {url}") #if the website doesn't allow the parser through, continue
+            missing_articles.append(url)
             continue
 
-        total[article_news.title] = article_news.text #gets body of text
+        text = article_news.text
 
+        date = article_news.publish_date
 
-    new_data = pd.DataFrame(total.items(), columns=["Title", "Text"])
+        title = article_news.title
+
+        if text in total:
+            total[text]["URL"].append(url)
+            print("Appended")
+        else:
+            total[text] = {
+                "Title" : title,
+                "Text": text,
+                "Publication Date": date,
+                "URL": [url]
+            }
+
+    new_data = pd.DataFrame.from_dict(total, orient="index", columns=["Title", "Text", "Publication Date", "URL"])
     print(new_data.head())
 
-    new_data.to_json("articles_extracted.json", orient="records", lines=True) #turn into json file to use later
+    new_data.to_json("articles_extracted.json", orient="records", lines=True, date_format="iso") #turn into json file to use later
 
-    return "articles_extracted.json"
-
-
-text_parser("gdelt_data.json", 150, 153) #used to test if the function worked
-
+    return "articles_extracted.json", missing_articles
 

@@ -2,10 +2,8 @@
 from google.cloud import bigquery
 from datetime import date
 
-def news_query(date_time1):
+def news_query(date1, date2):
     client = bigquery.Client(project="yayaya-507218")
-
-    date1 = date_time1
 
     query = f"""
     SELECT 
@@ -18,7 +16,7 @@ def news_query(date_time1):
     FROM 
         `gdelt-bq.gdeltv2.gkg_partitioned` AS g
     WHERE 
-        g._PARTITIONDATE BETWEEN DATE('{date1}') AND DATE('{date1}')
+        g._PARTITIONDATE BETWEEN DATE('{date1}') AND DATE('{date2}')
         AND REGEXP_CONTAINS(g.V2Themes, r'(?i)KILL|SOC_GENERALCRIME|ARREST|ARMEDCONFLICT|UNGP_CRIME_VIOLENCE|TERROR|WOUND|RAPE|CRIME_COMMON_ROBBERY|HARASSMENT|BULLYING|TORTURE|CRM_ARSON|HATE_SPEECH|HATE')
         AND REGEXP_CONTAINS(g.V2Themes, r'(?i)DISCRIMINATION_RACE_RACIST|DISCRIMINATION_RACE|RACIST|RACE|RACISM')
         AND REGEXP_CONTAINS(g.V2Locations, r'(?i)US|United States')
