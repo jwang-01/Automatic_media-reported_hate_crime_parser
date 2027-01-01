@@ -21,7 +21,7 @@ For SQL Query:
 5. Run: ```gcloud auth application-default login```
 6. Choose/create your project and now the project should be able to run
 
-GROQ API Setup:
+NVIDIA API Setup:
 1. Log into NVIDIA API
 2. Create a project key for this project
 3. Load your project key into your environment using: ``` $env:NVIDIA_API_KEY="API_KEY" ```
