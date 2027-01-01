@@ -34,7 +34,7 @@ GROQ API Setup:
    - **`text_parser.py`**: This is the code that takes the URLS from gdelt_data.json and parses the article text
       - **`articles_extracted.json`**: This is an example of unique articles extracted from lines 147 to 155, inclusive, of gdelt_data.json. I chose those lines specifically because 147-155 contains mentions of the Alexandros Paporakis case.) Only unique titles are kept because the titles of the articles are made into dictionary keys and python only keeps unique keys. 
 
-   - **`api_reader.py`**: This is the code that takes the article texts, then runs them through GROQ API's openai chatbot to figure out whether or not the article was talking about a hate crime and why, the race of the perpetrator and victim, the summary of the crime, the date of the crime, and the location of the crime.
+   - **`api_reader_new.py`**: This is the code that takes the article texts, then runs them through NVIDIA API's nvidia/nemotron-3.5-lightning-30b-a3b chatbot to figure out whether or not the article was talking about a hate crime and why, the race of the perpetrator and victim, the summary of the crime (anonymized), the date of the crime, and the location of the crime. This also contains the code that IDs and categorizes events for deduplication purposes. 
 
    - **`main.py`**: This is the main file that takes all the news_parser.py, text_parser.py, and api_reader.py modules and combines them into one system. After iterating through the process for one day, the time module is used to force the file to wait for 24 hours before reparsing data for a new day. 
       - **`final_analysis.json`**: This is an example of the final output after the articles from articles_extracted.json is analyzed by the LLM (lines 147-155 only).
@@ -52,8 +52,10 @@ GROQ API Setup:
 
 # Limitations
 
-In the **`final_analysis.json`** file, you can see that there are repeated counts of the same event. If not addressed, this will eventually lead to an overestimate of hate crimes. We are currently working on an efficient solution to work on this issue that doesn't require another LLM or another algorithm with exponential time complexity. We have considered tagging each event with an event ID, but this would require the LLM to retain memory of the previous requests which our LLM cannot currently do. 
+In the **`final_analysis.json`** file, you can see that there are repeated counts of the same event. If not addressed, this will eventually lead to an overestimate of hate crimes. I have coded a tagging system by recursively comparing the current article the parser is one with ones already in the ID log. Thouogh the parser can accurately tell the difference between different events and usually groups the events accurately, it still occasionally misses when two articles detail the same event but include differing details. 
+
+When using the summary, please make sure to check the sources attached to the event as the LLM can hallucinate and make assumptions. **PLEASE DO NOT PUBLISH THE VICTIM'S OR THE PERPETRATOR'S PERSONAL INFORMATION AND MAKE SURE TO CHECK THE SUMMARY FOR ANY IDENTIFIABLE INFORMATION, ALTHOUGH THE LLM SHOULD HAVE STRIPPED THEM OUT; THEY DESERVE THEIR PEACE AND PRIVACY.**
 
 # Library Credits
 
-Credits to: newspaper3k, GROQ API, Google Bigquery SQL
+Credits to: newspaper3k, NVIDIA API, Google Bigquery SQL
