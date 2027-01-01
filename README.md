@@ -1,6 +1,10 @@
 # Automatic_media-reported_hate_crime_parser
 A hate crime (as reported by the media) dataset containing anonymized crime summary and source links. This ues newsarticle3k (parses news article text) and NVIDIA API's chatbot to analyze the details within the articles.
 
+Oftentimes, when we look at data, we only see the datapoints but neglect the stories behind them. In Anthony Downs' Issue-Attention Cycle, he details the sociological framework of attention booming then busting due to boredom, all before the issue is ever solved. When we look at the attention on hate crimes, though the event might gain a giant wave of attention early on, it dies down. Eventually, we forget about the event, but the underlying issue of racially motivated violence still exists. Through this dataset and research, I hope to keep these stories and articles always visible so that we never forget the past we need to fix.  
+
+**PLEASE DO NOT PUBLISH THE VICTIM'S OR THE PERPETRATOR'S PERSONAL INFORMATION AND MAKE SURE TO CHECK THE SUMMARY FOR ANY IDENTIFIABLE INFORMATION, ALTHOUGH THE LLM SHOULD HAVE STRIPPED THEM OUT; THEY DESERVE THEIR PEACE AND PRIVACY.**
+
 # Set-Up
 
 For Python code:
